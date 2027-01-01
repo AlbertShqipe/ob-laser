@@ -12,7 +12,7 @@ gem "sprockets-rails"
 gem "pg", "~> 1.1"
 
 # Use the Puma web server [https://github.com/puma/puma]
-gem "puma", ">= 5.0"
+gem "puma", "~> 7.2", ">= 7.2.3"
 
 # Use JavaScript with ESM import maps [https://github.com/rails/importmap-rails]
 gem "importmap-rails"
@@ -52,6 +52,8 @@ gem "sassc-rails"
 gem "activestorage", ">= 7.2.3.1"
 gem "rack-session", ">= 2.1.2"
 gem "nokogiri", ">= 1.19.1"
+# json 3 breaks asset precompilation with the current Sprockets setup
+gem "json", ">= 2.19.9", "< 3"
 
 group :development, :test do
   gem 'letter_opener'
