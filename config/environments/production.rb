@@ -7,14 +7,13 @@ Rails.application.configure do
 
   config.middleware.insert_after ActionDispatch::Static, Rack::Deflater
 
-  # Maindrill configuration
-  config.action_mailer.default_url_options = { host: 'www.oblaser.it' }
+  # Brevo configuration
   config.action_mailer.smtp_settings = {
-    address: 'smtp.mandrillapp.com',
+    address: 'smtp-relay.brevo.com',
     port: 587,
-    user_name: 'AlbertNikolliWeb', # Replace with your Mandrill username
-    password: ENV['MAILCHIMP_API_TOKEN'], # Replace with your Mandrill API key
-    authentication: 'plain',
+    user_name: ENV['BREVO_SMTP_LOGIN'],
+    password: ENV['BREVO_SMTP_KEY'],
+    authentication: 'login',
     enable_starttls_auto: true
   }
 
