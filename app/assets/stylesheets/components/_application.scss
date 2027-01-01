@@ -39,3 +39,13 @@
     transform: translateX(-50%); /* Move only half of the duplicated list */
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .application .carousel {
+    overflow-x: auto;
+  }
+
+  .application .features-application {
+    animation: none;
+  }
+}

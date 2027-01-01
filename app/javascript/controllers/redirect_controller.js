@@ -4,7 +4,8 @@ import { Controller } from "@hotwired/stimulus"
 export default class extends Controller {
   connect() {
     setTimeout(() => {
-      window.location.href = "/macchinario_laser_808_1064";
+      // Keeps the ad-click code (gclid) that Google Ads adds to the address
+      window.location.href = "/macchinario_laser_808_1064" + window.location.search;
     }, 3000); // Redirect after 3 seconds
   }
 }

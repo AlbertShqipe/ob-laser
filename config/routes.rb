@@ -8,6 +8,8 @@ Rails.application.routes.draw do
 
   get "macchinario_laser_808_1064" => "pages#macchinario_laser_808_1064"
 
+  get "cookie" => "pages#cookie"
+
   # get "test" => "pages#test"
   # Contact routes
   resources :contact, only: [:new, :create, :index, :destroy] do
@@ -15,6 +17,9 @@ Rails.application.routes.draw do
       post :send_email
     end
   end
+  # Reloading the page after a form error would otherwise show a 404
+  get "contact/send_email", to: redirect("/macchinario_laser_808_1064")
+
   # Defines the root path route ("/")
   # root "posts#index"
 end

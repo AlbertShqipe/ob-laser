@@ -1,15 +1,11 @@
-// Import Google fonts
-@import url('https://fonts.googleapis.com/css?family=Nunito:400,700|Work+Sans:400,700&display=swap');
+// Fonts are served by the app itself: no Google Fonts or other outside servers
+$body-font: "Bodoni Bauer", serif;
+$headers-font: "Bodoni Bauer", serif;
 
-// Define fonts for body and headers
-$body-font: "Work Sans", "Helvetica", "sans-serif";
-$headers-font: "Nunito", "Helvetica", "sans-serif";
-
-// To use a font file (.woff) uncomment following lines
 @font-face {
   font-family: 'Bodoni Bauer';
   src: font-url('BodoniBauerBQ-Regular.otf') format('opentype');
   font-weight: normal;
   font-style: normal;
+  font-display: swap;
 }
-$my-font: "Font Name";

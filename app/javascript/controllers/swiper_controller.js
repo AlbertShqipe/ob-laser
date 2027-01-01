@@ -3,6 +3,8 @@ import { Controller } from "@hotwired/stimulus"
 // Connects to data-controller="swiper"
 export default class extends Controller {
   async connect() {
+    if (!this.element.querySelector(".mySwiper")) return;
+
     const SwiperModule = await import("swiper");
     const Swiper = SwiperModule.default; // Get Swiper from module
 

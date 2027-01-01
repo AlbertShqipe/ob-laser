@@ -3,25 +3,22 @@ import { Controller } from "@hotwired/stimulus"
 // Connects to data-controller="burger-menu"
 export default class extends Controller {
   connect() {
-    const burgerMenu = this.element.querySelector('.burger-menu');
-    const menu = document.querySelector('.menu');
-    const ul = document.querySelectorAll('.menu ul li');
-    if (burgerMenu) {
-      burgerMenu.addEventListener('click', () => {
-        burgerMenu.classList.toggle('active');
-        if (burgerMenu.classList.contains('active')) {
-          menu.style = 'opacity: 1; z-index:10';
-        } else {
-          menu.style = 'display: none';
-        }
-      });
-    }
+    this.button = this.element.querySelector(".burger-menu");
+    this.menu = this.element.querySelector(".menu");
+    if (!this.button || !this.menu) return;
 
-    ul.forEach((li) => {
-      li.addEventListener('click', () => {
-        burgerMenu.classList.remove('active');
-        menu.style = 'display: none';
-      });
+    this.button.addEventListener("click", () => this.toggle(!this.menu.classList.contains("open")));
+    this.menu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => this.toggle(false));
     });
+    this.element.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") this.toggle(false);
+    });
+  }
+
+  toggle(open) {
+    this.button.classList.toggle("active", open);
+    this.button.setAttribute("aria-expanded", open);
+    this.menu.classList.toggle("open", open);
   }
 }

@@ -1,0 +1,18 @@
+<% sent = flash[:contact_sent] %>
+<% if sent || flash[:alert] %>
+  <div class="site-notice <%= 'site-notice-error' unless sent %>" role="<%= sent ? 'status' : 'alert' %>" tabindex="-1"
+       data-controller="notice" data-action="keydown.esc@window->notice#close" data-turbo-temporary>
+    <button type="button" class="site-notice-close" aria-label="Chiudi" data-action="notice#close">&times;</button>
+    <% if sent %>
+      <h2>Messaggio inviato!</h2>
+      <p>Grazie per averci contattato, ti risponderemo al più presto.</p>
+      <% if sent["confirmation_to"].present? %>
+        <p>Ti abbiamo inviato un'email di conferma a <strong><%= sent["confirmation_to"] %></strong>.</p>
+        <p class="site-notice-hint">Non la trovi? Controlla anche la cartella spam o posta indesiderata.</p>
+      <% end %>
+    <% else %>
+      <h2>Messaggio non inviato</h2>
+      <p><%= flash[:alert] %></p>
+    <% end %>
+  </div>
+<% end %>

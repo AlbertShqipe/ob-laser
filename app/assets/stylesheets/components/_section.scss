@@ -20,8 +20,14 @@
     width: 80%;
     margin: auto;
 
+    h4 {
+      margin: 24px 0 8px;
+      font-size: 1.25rem;
+    }
+
     @media (max-width: 768px) {
       width: 90%;
+      text-align: left; // justified text leaves wide gaps on phones
     }
   }
 

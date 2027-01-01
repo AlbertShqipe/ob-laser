@@ -1,0 +1,26 @@
+<% content_for :title, "Informativa cookie - OB Laser" %>
+<main class="cookie-page">
+  <%= link_to "← Torna al sito", macchinario_laser_808_1064_path %>
+  <h1>Informativa cookie</h1>
+  <p>Questa pagina spiega quali cookie usa www.oblaser.it e come gestirli.</p>
+
+  <h2>Cookie tecnici (sempre attivi)</h2>
+  <ul>
+    <li><strong>_ob_laser_session</strong>: serve a proteggere il modulo di contatto e a mostrare l'esito dell'invio. Viene eliminato alla chiusura del browser.</li>
+    <li><strong>cookie-consent</strong>: ricorda nel tuo browser la scelta fatta nel banner, per 6 mesi. Non viene inviato a nessuno.</li>
+  </ul>
+
+  <h2>Cookie pubblicitari (solo con il tuo consenso)</h2>
+  <p>Se accetti, il sito carica Google Ads, un servizio di Google. Serve a capire se chi clicca su una nostra pubblicità visita il sito e a personalizzare gli annunci. Google riceve dati come l'indirizzo IP, la pagina visitata e informazioni sul browser.</p>
+  <ul>
+    <li><strong>_gcl_au</strong> e altri cookie che iniziano con <strong>_gcl_</strong>: durata fino a 90 giorni.</li>
+    <li>Google può usare anche cookie propri sui suoi domini, come doubleclick.net.</li>
+  </ul>
+  <p>Per saperne di più: <a href="https://policies.google.com/technologies/partner-sites?hl=it">come Google usa i dati dei siti che utilizzano i suoi servizi</a>.</p>
+  <p>Se rifiuti, Google Ads non viene caricato.</p>
+
+  <h2>Cambiare idea</h2>
+  <p>Puoi modificare la tua scelta in qualsiasi momento. Se ritiri il consenso, eliminiamo i cookie di Google Ads salvati da questo sito.</p>
+  <button type="button" class="cookie-page-button" data-action="consent#open">Preferenze cookie</button>
+</main>
+<%= render "shared/footer" %>

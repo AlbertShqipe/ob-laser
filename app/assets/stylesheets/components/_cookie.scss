@@ -1,0 +1,95 @@
+.cookie-banner {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 10001; // above the WhatsApp and back-to-top buttons
+  max-width: 560px;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  margin: auto;
+  padding: 20px 24px;
+  text-align: left;
+  background: #fff;
+  border: 1px solid #FEBDC6;
+  border-top: 6px solid #FEBDC6;
+  border-radius: 10px;
+  box-shadow: 2px 2px 30px rgba(0, 0, 0, 0.2);
+
+  &[hidden] {
+    display: none;
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  a {
+    color: black;
+  }
+}
+
+// Both choices look the same on purpose: refusing must be as easy as accepting
+.cookie-banner-actions {
+  display: flex;
+  gap: 12px;
+
+  button {
+    flex: 1;
+  }
+}
+
+.cookie-banner-actions button,
+.cookie-page-button {
+  min-height: 44px;
+  padding: 8px 20px;
+  color: black;
+  background: #FEBDC6;
+  border: 0;
+  border-radius: 5px;
+
+  &:hover {
+    background: #ff4d4d;
+  }
+}
+
+.cookie-page {
+  max-width: 760px;
+  margin: auto;
+  padding: 40px 20px 60px;
+  text-align: left;
+
+  h1 {
+    margin: 24px 0;
+  }
+
+  h2 {
+    margin-top: 32px;
+    font-size: 1.5rem;
+  }
+
+  a {
+    color: black;
+  }
+}
+
+.footer-cookie {
+  margin: 0;
+
+  a, button {
+    display: inline-block;
+    padding: 8px;
+    color: black;
+    background: none;
+    border: 0;
+    text-decoration: underline;
+
+    &:hover {
+      color: #ff4d4d;
+    }
+  }
+}

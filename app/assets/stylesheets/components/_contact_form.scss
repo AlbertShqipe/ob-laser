@@ -1,8 +1,10 @@
 .contact {
   .btn {
     background: #FEBDC6;
-    color: #fff;
+    color: black;
+    margin-top: 16px;
     &:hover {
+      color: black;
       background-color: #ff4d4d;
       border-color: #d13f28;
     }
